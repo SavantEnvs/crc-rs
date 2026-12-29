@@ -1,0 +1,7 @@
+project: savantenvs/crc-rs
+target: crc-digest
+
+cmds:
+  - cmd: /mayhem/crc-digest
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,7 @@
+project: savantenvs/crc-rs
+target: crc-rs-fuzz
+
+cmds:
+  - cmd: /mayhem/crc-rs-fuzz
+    libfuzzer: true
+    timeout: 10

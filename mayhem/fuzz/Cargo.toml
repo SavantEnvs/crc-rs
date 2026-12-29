@@ -1,0 +1,42 @@
+[package]
+name = "crc-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.crc]
+path = "../.."
+
+# Prevent this from interfering with upstream's workspace
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "crc-rs-fuzz"
+path = "fuzz_targets/crc-rs-fuzz.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "crc-impls"
+path = "fuzz_targets/crc-impls.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "crc-digest"
+path = "fuzz_targets/crc-digest.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "crc-custom"
+path = "fuzz_targets/crc-custom.rs"
+test = false
+doc = false
